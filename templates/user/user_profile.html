@@ -1,0 +1,311 @@
+{% extends "base_auth.html" %}
+
+{% block title %}My Profile - SmartCart{% endblock %}
+
+{% block content %}
+<style>
+/* 🔥 OVERRIDE GLOBAL CARD LAYOUT FOR PROFILE */
+.main-content .card {
+    max-width: 800px !important;
+    width: 100%;
+    margin: 0 auto;
+    padding: 50px 60px !important;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    border: 1px solid #e2e8f0;
+}
+
+/* HEADER SECTION */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.avatar-wrapper {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(135deg, #ffb000, #ff9800);
+    box-shadow: 0 10px 25px rgba(255, 176, 0, 0.3);
+}
+
+.current-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    background-color: #f8fafc;
+}
+
+.profile-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #ffb000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: 900;
+    border: 4px solid #ffffff;
+}
+
+.header-text h1 {
+    font-size: 32px;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.header-text p {
+    font-size: 16px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+/* FORM LAYOUT */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid #f1f5f9;
+    border-radius: 12px;
+    font-size: 16px;
+    color: #0f172a;
+    background-color: #f8fafc;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #ffb000;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(255, 176, 0, 0.1);
+}
+
+/* CUSTOM FILE UPLOAD */
+.file-upload-wrapper {
+    position: relative;
+    width: 100%;
+    height: 60px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    background-color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.file-upload-wrapper:hover {
+    border-color: #ffb000;
+    background-color: #fffaf0;
+}
+
+.file-upload-wrapper input[type="file"] {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.file-upload-text {
+    font-weight: 700;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.file-upload-wrapper:hover .file-upload-text {
+    color: #ffb000;
+}
+
+/* ACTIONS */
+.divider {
+    height: 1px;
+    background-color: #f1f5f9;
+    margin: 35px 0;
+}
+
+.action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+}
+
+.btn-submit {
+    padding: 16px 40px;
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.btn-submit:hover {
+    background-color: #333333;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+.btn-back {
+    color: #64748b;
+    font-weight: 700;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+}
+
+.btn-back:hover {
+    color: #0f172a;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .main-content .card {
+        padding: 30px 20px !important;
+        border-radius: 16px;
+    }
+    
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .action-bar {
+        flex-direction: column-reverse;
+        gap: 20px;
+    }
+    
+    .btn-submit {
+        width: 100%;
+    }
+}
+</style>
+
+<div class="profile-header">
+    <div class="avatar-wrapper">
+        {% if user.profile_image %}
+            <img src="{{ url_for('static', filename='uploads/users/' + user.profile_image) }}" class="current-img" alt="Profile Image">
+        {% else %}
+            <div class="profile-placeholder">{{ user.name[0]|upper }}</div>
+        {% endif %}
+    </div>
+
+    <div class="header-text">
+        <h1>Profile Settings</h1>
+        <p>Manage your account details, secure your password, and personalize your profile photo.</p>
+    </div>
+</div>
+
+<form action="/user/profile" method="POST" enctype="multipart/form-data">
+    
+    <div class="form-row">
+        <div class="form-group mb-0">
+            <label>Display Name</label>
+            <input type="text" name="name" class="form-input" required value="{{ user.name }}" placeholder="Your full name">
+        </div>
+
+        <div class="form-group mb-0">
+            <label>Account Email</label>
+            <input type="email" name="email" class="form-input" required value="{{ user.email }}" placeholder="your.email@example.com">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Profile Photo</label>
+        <div class="file-upload-wrapper">
+            <input type="file" name="profile_image" id="profileImage" onchange="updateFileName(this)">
+            <span class="file-upload-text" id="fileNameText">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                Choose a new photo...
+            </span>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="form-group">
+        <label>Security: New Password</label>
+        <input type="password" name="new_password" class="form-input" placeholder="Leave blank to keep current password">
+    </div>
+
+    <div class="action-bar">
+        <a href="/user-dashboard" class="btn-back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            Back to Dashboard
+        </a>
+        <button type="submit" class="btn-submit">Save Changes</button>
+    </div>
+
+</form>
+
+<script>
+function updateFileName(input) {
+    const textSpan = document.getElementById('fileNameText');
+    if (input.files && input.files.length > 0) {
+        textSpan.innerHTML = `
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span style="color: #10b981;">${input.files[0].name}</span>
+        `;
+    }
+}
+</script>
+
+{% endblock %}

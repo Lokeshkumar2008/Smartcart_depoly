@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Invoice</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #333;
+        }
+
+        .invoice-box {
+            width: 100%;
+            border: 1px solid #ddd;
+            padding: 20px;
+        }
+
+        .header-table {
+            width: 100%;
+        }
+
+        .header-table td {
+            vertical-align: top;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .invoice-title {
+            text-align: right;
+        }
+
+        .address-box {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #111827;
+            color: white;
+            padding: 8px;
+            font-size: 12px;
+        }
+
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        .total-box {
+            text-align: right;
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 11px;
+            color: #777;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="invoice-box">
+
+    <!-- HEADER -->
+    <table class="header-table">
+        <tr>
+            <td>
+                <div class="logo">🛒 SmartCart</div>
+                <p>Online Shopping Platform</p>
+            </td>
+
+            <td class="invoice-title">
+                <h3>INVOICE</h3>
+                <p><strong>Order ID:</strong> {{ order.order_id }}</p>
+                <p><strong>Date:</strong> {{ order.created_at }}</p>
+            </td>
+        </tr>
+    </table>
+
+    <!-- DELIVERY ADDRESS -->
+    <p><b>Delivery Address:</b></p>
+
+    <p>
+        {{ order.full_name or '' }} <br>
+        {{ order.phone or '' }} <br>
+
+        {% if order.address_line1 %}
+            {{ order.address_line1 }} {{ order.address_line2 or '' }} <br>
+            {{ order.city }}, {{ order.state }} - {{ order.pincode }}
+        {% else %}
+            No address available
+        {% endif %}
+    </p>
+
+    <!-- PAYMENT INFO -->
+    <h4>Payment Details</h4>
+    <div class="address-box">
+        <p><strong>Payment ID:</strong> {{ order.razorpay_payment_id }}</p>
+        <p><strong>Status:</strong> {{ order.payment_status }}</p>
+    </div>
+
+    <!-- ITEMS -->
+    <h4>Order Items</h4>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Price (₹)</th>
+                <th>Total (₹)</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for it in items %}
+            <tr>
+                <td>{{ it.product_name }}</td>
+                <td>{{ it.quantity }}</td>
+                <td>{{ it.price }}</td>
+                <td>{{ it.price * it.quantity }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- TOTAL -->
+    <div class="total-box">
+        Grand Total: ₹{{ order.amount }}
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        Thank you for shopping with SmartCart ❤️<br>
+        For support: support@smartcart.com
+    </div>
+
+</div>
+
+</body>
+</html>

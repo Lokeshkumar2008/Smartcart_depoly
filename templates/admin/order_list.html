@@ -1,0 +1,181 @@
+{% extends "admin/ad_base.html" %}
+
+{% block title %}Orders - SmartCart{% endblock %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #f8f9fa;
+        color: #001233;
+        font-family: 'Segoe UI', sans-serif;
+        margin: 0;
+    }
+
+    /* FLASH MESSAGE */
+    .flash-container {
+        position: fixed;
+        top: 95px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 450px;
+        padding: 0 15px;
+        z-index: 9999;
+    }
+
+    .alert {
+        border-radius: 10px;
+        font-weight: 600;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+    }
+
+    /* CONTENT CARD */
+    .main-card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+    }
+
+    h2 {
+        color: #001233;
+        font-weight: 900;
+    }
+
+    .subtitle {
+        color: #64748b;
+        margin-bottom: 25px;
+    }
+
+    .custom-table {
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+    }
+
+    .custom-table thead th {
+        background: #111 !important;
+        color: #fff !important;
+        padding: 16px;
+        font-weight: 800;
+        border-right: 1px solid #333;
+    }
+
+    .custom-table td {
+        padding: 16px;
+        color: #001233;
+        vertical-align: middle;
+        border-right: 1px solid #e5e7eb;
+    }
+
+    .custom-table tbody tr:hover td {
+        background: #fff8e1;
+    }
+
+    .badge.bg-success {
+        padding: 8px 14px;
+        border-radius: 20px;
+    }
+
+    .badge.bg-warning {
+        background: #ffb000 !important;
+        padding: 8px 14px;
+        border-radius: 20px;
+    }
+
+    .btn-primary {
+        background: #ffb000;
+        color: #000;
+        border: none;
+        border-radius: 10px;
+        font-weight: 800;
+        padding: 8px 18px;
+    }
+
+    .btn-primary:hover {
+        background: #e69d00;
+    }
+
+    @media (max-width: 768px) {
+        .flash-container {
+            top: 85px;
+        }
+
+        .main-card {
+            padding: 22px;
+        }
+
+        .custom-table th,
+        .custom-table td {
+            font-size: 13px;
+            padding: 10px;
+        }
+    }
+    .main-container {
+    flex: 1;
+    margin-top: 20px;
+    margin-bottom: 40px;  /* 👈 THIS creates clean gap */
+}
+</style>
+
+<!-- IMPORTANT FIX 👇 -->
+<div class="container main-container mt-4">
+
+    <div class="main-card">
+        <h2>All Customer Orders</h2>
+        <p class="subtitle">Manage and view all SmartCart customer orders.</p>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover text-center align-middle custom-table">
+
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>User</th>
+                        <th>Amount</th>
+                        <th>Payment</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>View</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td><strong>{{ order.order_id }}</strong></td>
+                        <td>{{ order.username }}</td>
+                        <td><strong class="text-warning">₹{{ order.amount }}</strong></td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                {{ order.payment_status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                {{ order.order_status }}
+                            </span>
+                        </td>
+
+                        <td>{{ order.created_at }}</td>
+
+                        <td>
+                            <a class="btn btn-primary btn-sm"
+                               href="/admin/order/{{ order.order_id }}">
+                                View
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

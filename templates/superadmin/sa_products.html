@@ -1,0 +1,220 @@
+{% extends "superadmin/base_superadmin.html" %}
+
+{% block content %}
+
+<style>
+    .products-page {
+        padding: 40px 0;
+    }
+
+    .page-header {
+        margin-bottom: 35px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .page-header h2 {
+        margin: 0;
+        font-weight: 900;
+        font-size: 28px;
+        color: #0f172a;
+        letter-spacing: -0.5px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .page-header p {
+        margin: 8px 0 0 0;
+        color: #64748b;
+        font-size: 15px;
+    }
+
+    .table-card {
+        background: #ffffff;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        overflow: hidden;
+    }
+
+    .custom-table {
+        margin-bottom: 0;
+        vertical-align: middle;
+        white-space: nowrap;
+        width: 100%;
+    }
+
+    .custom-table thead {
+        background: #f8fafc;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .custom-table thead th {
+        color: #64748b;
+        padding: 16px 24px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        border-bottom: none;
+    }
+
+    .custom-table tbody td {
+        padding: 18px 24px;
+        font-size: 14px;
+        color: #475569;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .custom-table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    .product-img {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        background: #ffffff;
+        padding: 2px;
+    }
+
+    .product-id {
+        font-weight: 800;
+        color: #0f172a;
+        font-family: monospace;
+        font-size: 14px;
+    }
+
+    .product-name {
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .category-badge {
+        background: #eff6ff;
+        color: #3b82f6;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        border: 1px solid #bfdbfe;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .price-text {
+        font-weight: 800;
+        color: #10b981;
+        font-size: 15px;
+    }
+
+    .admin-badge {
+        background: #f8fafc;
+        color: #475569;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        border: 1px solid #e2e8f0;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .no-img-text {
+        font-size: 12px;
+        color: #94a3b8;
+        font-weight: 600;
+        background: #f1f5f9;
+        padding: 14px 8px;
+        border-radius: 8px;
+        border: 1px dashed #cbd5e1;
+        display: inline-block;
+    }
+
+    @media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+    }
+</style>
+
+<div class="products-page">
+    <div class="container">
+
+        <!-- Header -->
+        <div class="page-header">
+            <div>
+                <h2>
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-primary">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+                    Global Inventory
+                </h2>
+                <p>Monitor and manage all product SKUs added by administrators across the platform.</p>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <div class="table-responsive">
+                <table class="custom-table text-center">
+                    <thead>
+                        <tr>
+                            <th>SKU ID</th>
+                            <th>Thumbnail</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Listed Price</th>
+                            <th>Assigned Admin</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for product in products %}
+                        <tr>
+                            <td class="product-id">#{{ product.product_id }}</td>
+
+                            <td>
+                                {% if product.image %}
+                                <img src="{{ url_for('static', filename='uploads/product_images/' ~ product.image) }}"
+                                     class="product-img"
+                                     alt="{{ product.name }}">
+                                {% else %}
+                                <span class="no-img-text">No Image</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="product-name">{{ product.name }}</td>
+                            <td>
+                                <span class="category-badge">
+                                    <i class="bi bi-tag-fill"></i> {{ product.category }}
+                                </span>
+                            </td>
+                            <td class="price-text">₹{{ "{:,.2f}".format(product.price) }}</td>
+                            <td>
+                                <span class="admin-badge">
+                                    <i class="bi bi-person-badge"></i> {{ product.admin_name if product.admin_name else 'Unassigned' }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

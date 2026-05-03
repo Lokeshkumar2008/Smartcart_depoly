@@ -1,0 +1,335 @@
+{% extends "base_auth.html" %}
+
+{% block title %}Shipping Address - SmartCart{% endblock %}
+
+{% block content %}
+<style>
+/* 🔥 OVERRIDE GLOBAL CARD LAYOUT FOR SHIPPING */
+.main-content .card {
+    max-width: 850px !important;
+    width: 100%;
+    margin: 0 auto;
+    padding: 50px 60px !important;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    border: 1px solid #e2e8f0;
+}
+
+/* HEADER SECTION */
+.shipping-header {
+    margin-bottom: 40px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.shipping-header h1 {
+    font-size: 32px;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.shipping-header p {
+    font-size: 16px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+/* SECTION TITLES */
+.section-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 20px;
+}
+
+/* SAVED ADDRESS TILES */
+.address-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.address-card {
+    display: block;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+    position: relative;
+}
+
+.address-card:hover {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+}
+
+/* CSS trick to highlight selected radio button container (requires modern browser) */
+.address-card:has(input[type="radio"]:checked) {
+    border-color: #ffb000;
+    background: #fffaf0;
+    box-shadow: 0 8px 20px rgba(255, 176, 0, 0.15);
+}
+
+.address-card input[type="radio"] {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    transform: scale(1.3);
+    accent-color: #ffb000;
+}
+
+.address-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 5px;
+}
+
+.address-phone {
+    font-size: 14px;
+    color: #64748b;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.address-details {
+    font-size: 15px;
+    color: #475569;
+    line-height: 1.6;
+}
+
+/* FORM LAYOUT */
+.new-address-form {
+    background: #f8fafc;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 16px;
+    color: #0f172a;
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #ffb000;
+    box-shadow: 0 0 0 4px rgba(255, 176, 0, 0.1);
+}
+
+.row-flex-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+/* BUTTONS */
+.btn-main {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-primary {
+    background-color: #ffb000;
+    color: #000000;
+    box-shadow: 0 8px 20px rgba(255, 176, 0, 0.2);
+}
+
+.btn-primary:hover {
+    background-color: #e69d00;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(255, 176, 0, 0.3);
+}
+
+.btn-dark {
+    background-color: #000000;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.btn-dark:hover {
+    background-color: #333333;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 40px 0;
+    color: #94a3b8;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.divider::before { margin-right: 15px; }
+.divider::after { margin-left: 15px; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .main-content .card {
+        padding: 30px 20px !important;
+        border-radius: 16px;
+    }
+    
+    .address-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-row, .row-flex-3 {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+</style>
+
+<div class="shipping-header">
+    <h1>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="3" width="15" height="13"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+        </svg>
+        Shipping Address
+    </h1>
+    <p>Select an existing address or enter a new one for delivery.</p>
+</div>
+
+<form method="POST">
+
+    {% if addresses %}
+    <h2 class="section-title">Saved Addresses</h2>
+    
+    <div class="address-grid">
+        {% for address in addresses %}
+        <label class="address-card">
+            <input type="radio" name="selected_address_id" value="{{ address.address_id }}" {% if loop.first %}checked{% endif %}>
+            <div class="address-name">{{ address.full_name }}</div>
+            <div class="address-phone">{{ address.phone }}</div>
+            <div class="address-details">
+                {{ address.address_line1 }},<br>
+                {% if address.address_line2 %}{{ address.address_line2 }},<br>{% endif %}
+                {{ address.city }}, {{ address.state }} - {{ address.pincode }}
+            </div>
+        </label>
+        {% endfor %}
+    </div>
+
+    <button type="submit" class="btn-main btn-primary">
+        Deliver to Selected Address
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+    </button>
+    
+    <div class="divider">OR</div>
+    {% endif %}
+
+    <div class="new-address-form">
+        <h2 class="section-title">Add New Address</h2>
+
+        <div class="form-row">
+            <div class="form-group mb-0">
+                <label>Full Name</label>
+                <input type="text" name="full_name" class="form-input" placeholder="Enter your full name" {% if not addresses %}required{% endif %}>
+            </div>
+
+            <div class="form-group mb-0">
+                <label>Phone Number</label>
+                <input type="text" name="phone" class="form-input" placeholder="10-digit mobile number" {% if not addresses %}required{% endif %}>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Address Line 1</label>
+            <input type="text" name="address_line1" class="form-input" placeholder="Street address, P.O. box, company name, c/o" {% if not addresses %}required{% endif %}>
+        </div>
+
+        <div class="form-group">
+            <label>Address Line 2 (Optional)</label>
+            <input type="text" name="address_line2" class="form-input" placeholder="Apartment, suite, unit, building, floor, etc.">
+        </div>
+
+        <div class="row-flex-3">
+            <div class="form-group mb-0">
+                <label>City</label>
+                <input type="text" name="city" class="form-input" placeholder="City" {% if not addresses %}required{% endif %}>
+            </div>
+            <div class="form-group mb-0">
+                <label>State</label>
+                <input type="text" name="state" class="form-input" placeholder="State" {% if not addresses %}required{% endif %}>
+            </div>
+            <div class="form-group mb-0">
+                <label>Pincode</label>
+                <input type="text" name="pincode" class="form-input" placeholder="6-digit pin" {% if not addresses %}required{% endif %}>
+            </div>
+        </div>
+
+        <br>
+        <button type="submit" class="btn-main btn-dark">
+            Save & Deliver Here
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+        </button>
+    </div>
+
+</form>
+
+{% endblock %}

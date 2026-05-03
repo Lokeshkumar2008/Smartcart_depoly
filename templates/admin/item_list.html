@@ -1,0 +1,320 @@
+{% extends "admin/ad_base.html" %}
+
+{% block title %}Add Item - SmartCart{% endblock %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #f8f9fa;
+        color: #001233;
+        font-family: 'Segoe UI', sans-serif;
+        margin: 0;
+    }
+
+    /* FLASH MESSAGE */
+    .flash-container {
+        position: fixed;
+        top: 95px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 450px;
+        padding: 0 15px;
+        z-index: 9999;
+    }
+
+    .alert {
+        border-radius: 10px;
+        font-weight: 600;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+    }
+
+    /* MAIN */
+    .container {
+        padding: 40px 15px;
+    }
+
+    .page-card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+    }
+
+    h3 {
+        color: #001233;
+        font-weight: 900;
+        font-size: 34px;
+    }
+
+    .subtitle {
+        color: #64748b;
+        margin-bottom: 25px;
+    }
+
+    .btn-success {
+        background: #ffb000;
+        color: #000;
+        border: none;
+        border-radius: 10px;
+        font-weight: 800;
+        padding: 10px 18px;
+    }
+
+    .btn-success:hover {
+        background: #e69d00;
+        color: #000;
+    }
+
+    .btn-primary {
+        background: #111;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-weight: 700;
+        padding: 10px 18px;
+    }
+
+    .btn-primary:hover {
+        background: #333;
+    }
+
+    .btn-secondary {
+        background: #ffb000;
+        color: #000;
+        border: none;
+        border-radius: 10px;
+        font-weight: 800;
+        padding: 10px 18px;
+    }
+
+    .btn-secondary:hover {
+        background: #e69d00;
+        color: #000;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 10px;
+        padding: 11px;
+        border: 1px solid #ddd;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #ffb000;
+        box-shadow: 0 0 0 0.2rem rgba(255,176,0,0.25);
+    }
+
+    /* TABLE */
+    .custom-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+    }
+
+    .custom-table thead {
+        background: #111;
+    }
+
+    .custom-table th {
+        color: hwb(0 4% 94%);
+        padding: 16px;
+        font-weight: 800;
+        font-size: 15px;
+        border-right: 1px solid #333;
+    }
+
+    .custom-table td {
+        padding: 16px;
+        border-bottom: 1px solid #e5e7eb;
+        border-right: 1px solid #e5e7eb;
+        color: #001233;
+        font-size: 14px;
+        vertical-align: middle;
+        background: #fff;
+    }
+
+    .custom-table th:last-child,
+    .custom-table td:last-child {
+        border-right: none;
+    }
+
+    .custom-table tbody tr:nth-child(even) td {
+        background: #f8fafc;
+    }
+
+    .custom-table tbody tr:hover td {
+        background: #fff8e1;
+        transition: 0.2s;
+    }
+
+    .custom-table img {
+        width: 70px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .badge {
+        background: #ffb000 !important;
+        color: #000 !important;
+        border-radius: 20px;
+    }
+
+    .text-warning {
+        color: #ff9d00 !important;
+    }
+
+    .btn-outline-info,
+    .btn-outline-warning,
+    .btn-outline-danger {
+        border-radius: 8px;
+        font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+        body {
+            padding-top: 90px;
+        }
+
+        .flash-container {
+            top: 85px;
+        }
+
+        .page-card {
+            padding: 22px;
+        }
+
+        h3 {
+            font-size: 26px;
+        }
+
+        .custom-table th,
+        .custom-table td {
+            font-size: 12px;
+            padding: 10px;
+            color: black;
+        }
+
+        .custom-table img {
+            width: 55px;
+            height: 55px;
+        }
+    }
+</style>
+
+<!-- CONTENT -->
+<div class="container main-container">
+
+    <div class="page-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <div>
+                <h3>Product List</h3>
+                <p class="subtitle">Manage all SmartCart products from one place.</p>
+            </div>
+            <a href="/admin/add-item" class="btn btn-success">+ Add Product</a>
+        </div>
+
+        <!-- Search -->
+        <div class="row mb-4">
+            <div class="col-md-6 mb-2">
+                <form method="GET" action="/admin/item-list" class="d-flex">
+                    <input type="text" name="search" class="form-control me-2" placeholder="Search product...">
+                    <button class="btn btn-primary">Search</button>
+                </form>
+            </div>
+
+            <div class="col-md-6 mb-2">
+                <form method="GET" action="/admin/item-list" class="d-flex">
+                    <select name="category" class="form-select me-2">
+                        <option value="">All Categories</option>
+                        {% for cat in categories %}
+                        <option value="{{ cat.category }}" {% if cat.category==selected_category %}selected{% endif %}>
+                            {{ cat.category }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                    <button class="btn btn-secondary">Filter</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle text-center custom-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th style="width:150px;">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for product in products %}
+                    <tr>
+                        <td><strong>{{ product.product_id }}</strong></td>
+
+                        <td>
+                            <img src="/static/uploads/product_images/{{ product.image }}" class="rounded shadow-sm">
+                        </td>
+
+                        <td class="text-start">
+                            <strong>{{ product.name }}</strong><br>
+                            <small class="text-secondary">
+                                {{ product.description[:40] }}...
+                            </small>
+                        </td>
+
+                        <td>
+                            <span class="badge px-3 py-2">
+                                {{ product.category }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="fw-bold text-warning">
+                                ₹{{ product.price }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="d-flex flex-column gap-2">
+
+                                <a href="/admin/view-item/{{ product.product_id }}" class="btn btn-sm btn-outline-info">
+                                    👁 View
+                                </a>
+
+                                <a href="/admin/update-item/{{ product.product_id }}"
+                                   class="btn btn-sm btn-outline-warning">
+                                    ✏ Edit
+                                </a>
+
+                                <a href="/admin/delete-item/{{ product.product_id }}"
+                                   class="btn btn-sm btn-outline-danger"
+                                   onclick="return confirm('Delete this product?')">
+                                    🗑 Delete
+                                </a>
+
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

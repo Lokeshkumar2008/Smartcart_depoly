@@ -1,0 +1,174 @@
+{% extends "admin/ad_base.html" %}
+
+{% block title %}About - SmartCart{% endblock %}
+
+{% block content %}
+<style>
+      /* BODY */
+
+/* MAIN CONTAINER (HORIZONTAL STYLE) */
+.main-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 50px auto;
+    background: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* TITLE */
+.about-title {
+    text-align: center;
+    color: #5a4bff;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* TOP TEXT */
+.main-container p.text-light {
+    color: #555 !important;
+}
+
+/* ROW FIX (HORIZONTAL) */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* INNER CARDS */
+.main-container .rounded {
+    background: #f9f9f9;
+    border: 1px solid #eee;
+    height: 100%;
+    transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+.main-container .rounded:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* HEADINGS */
+.main-container h4 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+/* TEXT */
+.main-container p,
+.main-container li {
+    color: #555;
+}
+
+/* LIST */
+.main-container ul {
+    padding-left: 20px;
+}
+
+/* HR */
+hr {
+    border: none;
+    height: 1px;
+    background: #eee;
+    margin: 25px 0;
+}
+
+/* CENTER SECTIONS */
+.text-center h4 {
+    color: #333;
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    .main-container {
+        width: 95%;
+        padding: 25px 15px;
+        margin: 20px auto;
+    }
+
+    .about-title {
+        font-size: 22px;
+    }
+
+    .main-container p {
+        font-size: 14px;
+    }
+}
+
+    </style>
+<div class="container main-container">
+
+    <h2 class="text-center mt-3 mb-3 fw-bold text-primary">
+        About Smart Cart System
+    </h2>
+
+    <p class="text-center fs-5 text-muted">
+        A smart and intelligent e-commerce platform designed to simplify online shopping
+        with speed, security, and personalization.
+    </p>
+
+    <hr>
+
+    <div class="row mt-4 g-4">
+
+        <!-- Purpose -->
+        <div class="col-lg-6 col-md-6 col-12">
+            <div class="p-4 rounded shadow-sm bg-white">
+                <h4>🛒 Our Purpose</h4>
+                <p>
+                    The Smart Cart system provides a seamless shopping experience by combining
+                    product browsing, cart management, and secure checkout.
+                </p>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="col-lg-6 col-md-6 col-12">
+            <div class="p-4 rounded shadow-sm bg-white">
+                <h4>⚡ Key Features</h4>
+                <ul>
+                    <li>🛍 Easy product browsing</li>
+                    <li>🛒 Add & manage cart</li>
+                    <li>💳 Secure checkout</li>
+                    <li>📦 Order tracking</li>
+                    <li>📱 Fully responsive</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <!-- Concept -->
+    <div class="mt-4 p-4 rounded shadow-sm bg-white text-center">
+        <h4>💡 Smart Cart Concept</h4>
+
+        <p>
+            Uses backend processing to manage user sessions, product data, and cart operations in real-time.
+        </p>
+
+        <p>
+            Secure authentication and database integration ensure safe transactions.
+        </p>
+
+        <p>
+            Built for speed, scalability, and modern e-commerce experience.
+        </p>
+    </div>
+
+    <hr>
+
+    <!-- Tech -->
+    <div class="text-center">
+        <h4>🛠 Technologies Used</h4>
+        <p class="fs-5">HTML • CSS • Bootstrap • Flask • MySQL</p>
+    </div>
+
+</div>
+
+{% endblock %}

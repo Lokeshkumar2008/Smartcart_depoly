@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Super Admin | SmartCart{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-body: #f8fafc;
+            --bg-dark: #000000;
+            --bg-nav: #0a0a0a;
+            --border-dark: #27272a;
+            --text-light: #ededed;
+            --text-muted: #a1a1aa;
+            --accent-blue: #3b82f6;
+            --accent-red: #ef4444;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: #0f172a;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-wrapper {
+            flex: 1;
+            padding-bottom: 60px;
+        }
+
+        /* ================= ULTRA PREMIUM ENTERPRISE NAVBAR ================= */
+        .navbar {
+            background-color: var(--bg-nav) !important;
+            border-bottom: 1px solid var(--border-dark);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1050;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: #ffffff !important;
+            letter-spacing: -0.5px;
+            padding-right: 20px;
+            border-right: 1px solid var(--border-dark);
+            margin-right: 10px;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000000;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--text-muted) !important;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 8px 16px !important;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 5px;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: #ffffff !important;
+            background-color: #27272a;
+        }
+
+        .navbar-nav .nav-link i {
+            font-size: 1.1rem;
+        }
+
+        .logout-link {
+            border: 1px solid var(--border-dark);
+            margin-left: 15px !important;
+        }
+
+        .logout-link:hover {
+            border-color: var(--accent-red) !important;
+            color: var(--accent-red) !important;
+            background-color: rgba(239, 68, 68, 0.1) !important;
+        }
+
+        .alert {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px 20px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            background: #ffffff;
+        }
+
+        /* ================= REAL-TIME ENTERPRISE FOOTER ================= */
+        .admin-footer {
+            background-color: var(--bg-dark);
+            border-top: 1px solid var(--border-dark);
+            color: var(--text-muted);
+            padding: 60px 0 30px;
+            margin-top: auto;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand h4 {
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-brand p {
+            line-height: 1.6;
+            max-width: 300px;
+        }
+
+        .footer-heading {
+            color: #ffffff;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-dark);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .system-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+            animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes ping {
+
+            75%,
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        .dev-credit {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .dev-credit span {
+            color: var(--accent-blue);
+            font-weight: 800;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 991px) {
+            .navbar-brand {
+                border-right: none;
+                margin-right: 0;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .navbar-nav .nav-link {
+                justify-content: center;
+                margin: 5px 0;
+            }
+
+            .logout-link {
+                margin-left: 0 !important;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-brand h4 {
+                justify-content: center;
+            }
+
+            .footer-brand p {
+                margin: 0 auto;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        footer {
+    background: #0b1a33;
+    color: #fff;
+    padding: 50px 0 20px;
+    margin-top: auto;
+}
+
+    /* ADD HERE 👇 */
+    html, body {
+        height: 100%;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .main-container {
+        flex: 1;
+    }
+
+    </style>
+
+    {% block css %}{% endblock %}
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+
+            <a class="navbar-brand"
+                href="{% if session.get('superadmin_id') %}/superadmin/dashboard{% else %}/superadmin-login{% endif %}">
+                <span class="brand-logo"><i class="bi bi-shield-lock-fill"></i></span>
+                Super Admin
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#superadminNavbar"
+                style="border-color: var(--border-dark);">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="superadminNavbar">
+                <ul class="navbar-nav ms-auto text-center text-lg-start align-items-lg-center">
+
+                    {% if session.get('superadmin_id') and not hide_superadmin_nav %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/superadmin/dashboard">
+                            <i class="bi bi-grid-1x2"></i> Dashboard
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/superadmin/admins">
+                            <i class="bi bi-people"></i> Admins
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/superadmin/products">
+                            <i class="bi bi-box"></i> Products
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/superadmin/orders">
+                            <i class="bi bi-receipt"></i> Orders
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/superadmin/revenue">
+                            <i class="bi bi-graph-up"></i> Revenue
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link logout-link" href="/superadmin/logout">
+                            <i class="bi bi-power"></i> Disconnect
+                        </a>
+                    </li>
+
+                    {% else %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/superadmin-login">
+                            <i class="bi bi-house"></i> Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/user-login">
+                            <i class="bi bi-person"></i> User Login
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" style="border: 1px solid var(--border-dark);" href="/admin-login">
+                            <i class="bi bi-shield"></i> Admin Login
+                        </a>
+                    </li>
+
+                    {% endif %}
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+
+        <div class="container mt-4">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+        </div>
+
+        {% block content %}{% endblock %}
+
+    </div>
+
+    <footer class="admin-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h4><i class="bi bi-shield-lock-fill text-white"></i> SmartCart </h4>
+                    <p>Enterprise command center for managing platform administration, product catalogs, and global
+                        revenue streams securely.</p>
+                </div>
+
+                <div>
+                    <h5 class="footer-heading">Infrastructure</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Server Metrics</a></li>
+                        <li><a href="#">Database Health</a></li>
+                        <li><a href="#">API Gateway</a></li>
+                        <li><a href="#">Security Logs</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="footer-heading">Management</h5>
+                    <ul class="footer-links">
+                        <li><a href="/superadmin/admins">Admin Access</a></li>
+                        <li><a href="/superadmin/revenue">Financials</a></li>
+                        <li><a href="/superadmin/orders">Order Routing</a></li>
+                        <li><a href="/superadmin/products">Inventory Sync</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="footer-heading">Support</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Admin Handbook</a></li>
+                        <li><a href="#">Report Issue</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="d-flex align-items-center gap-4">
+                    <div class="system-status">
+                        <div class="status-dot"></div>
+                        All Systems Operational
+                    </div>
+                    <span>v2.0.4 Enterprise</span>
+                </div>
+
+                <div class="dev-credit">
+                    Engineered by <span>G Lokesh</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        setTimeout(function () {
+            let alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function (alert) {
+                let bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 3000);
+    </script>
+
+    {% block js %}{% endblock %}
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+{% extends "base_auth.html" %}
+
+{% block title %}Create Account - SmartCart{% endblock %}
+{% block meta_description %}Create your SmartCart account to start shopping today.{% endblock %}
+
+{% block nav_brand %}🛒 SmartCart{% endblock %}
+{% block nav_links %}
+    <a href="/user-login" class="btn-nav">Login</a>
+{% endblock %}
+
+{% block content %}
+    <div class="card-icon">🚀</div>
+    <h1>Create Account</h1>
+    <p class="subtitle">Join SmartCart and start shopping smarter today.</p>
+
+    <form method="POST" action="/user-signup" id="signupForm">
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="John Doe" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Send OTP →</button>
+    </form>
+
+    <p class="footer-link">Already have an account? <a href="/user-login">Sign In</a></p>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('signupForm').addEventListener('submit', function() {
+        const btn = document.getElementById('submitBtn');
+        btn.textContent = 'Sending OTP...';
+        btn.disabled = true;
+    });
+</script>
+{% endblock %}

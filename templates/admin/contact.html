@@ -1,0 +1,144 @@
+{% extends "admin/ad_base.html" %}
+
+{% block title %}Add Item - SmartCart{% endblock %}
+
+{% block content %}
+
+    <style>
+        body {
+            background: #f8f9fa;
+            color: #001233;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding-top: 95px;
+            padding-bottom: 75px;
+        }
+
+        /* NAVBAR FIXED */
+       
+
+        .alert {
+            border-radius: 10px;
+            font-weight: 600;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+        }
+
+        /* MAIN CENTER */
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 15px;
+        }
+
+        /* CARD */
+        .contact-card {
+            width: 100%;
+            max-width: 500px;
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-badge {
+            display: inline-block;
+            background: #fff3cd;
+            color: #b36b00;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .contact-title {
+            margin-bottom: 25px;
+            color: #001233;
+            font-weight: 900;
+            font-size: 34px;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            background: #fff;
+            border: 1px solid #ddd;
+            color: #333;
+            padding: 12px;
+        }
+
+        .form-control::placeholder {
+            color: #999;
+        }
+
+        .form-control:focus {
+            border-color: #ffb000;
+            box-shadow: 0 0 0 0.2rem rgba(255,176,0,0.25);
+        }
+
+        .btn-custom {
+            background: #ffb000;
+            color: #000;
+            border-radius: 10px;
+            font-weight: 800;
+            padding: 12px;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-custom:hover {
+            background: #e69d00;
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+
+<!-- CONTACT FORM -->
+<div class="main-container">
+
+    <div class="contact-card">
+
+        <div class="contact-badge">📩 Contact Support</div>
+
+        <h3 class="contact-title">Contact Us</h3>
+
+        <form method="POST">
+
+            <div class="mb-3">
+                <input type="text" name="name" placeholder="Enter Name" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <input type="email" name="email" placeholder="Enter Email" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <textarea name="message" placeholder="Enter Message" class="form-control" rows="4" required></textarea>
+            </div>
+
+            <button class="btn btn-custom w-100">Send Message</button>
+
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

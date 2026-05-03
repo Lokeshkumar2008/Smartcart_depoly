@@ -1,0 +1,172 @@
+{% extends "admin/ad_base.html" %}
+
+{% block title %}Add Item - SmartCart{% endblock %}
+
+{% block content %}
+
+  <style>
+    body {
+      background: #f8f9fa;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      margin: 0;
+      color: #001233;
+    }
+
+    /* 🔥 FIXED NAVBAR */
+    
+
+    /* MAIN CENTER */
+    .main-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 55px 15px;
+    }
+
+    /* CARD */
+    .card {
+      width: 100%;
+      max-width: 650px;
+      padding: 45px;
+      border-radius: 22px;
+      background: #ffffff;
+      border: none;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .login-badge {
+      display: inline-block;
+      background: #fff3cd;
+      color: #b36b00;
+      padding: 8px 18px;
+      border-radius: 25px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .card h3 {
+      font-size: 38px;
+      font-weight: 900;
+      color: #001233;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .card .subtitle {
+      color: #64748b;
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+
+    label {
+      font-weight: 700;
+      color: #001233;
+    }
+
+    .form-control {
+      background: #fff;
+      border: 1px solid #ddd;
+      color: #333;
+      padding: 12px;
+      border-radius: 10px;
+    }
+
+    .form-control:focus {
+      border-color: #ffb000;
+      box-shadow: 0 0 0 0.2rem rgba(255,176,0,0.25);
+    }
+
+    .btn-primary {
+      background: #ffb000;
+      color: #000;
+      border-radius: 10px;
+      border: none;
+      padding: 12px;
+      font-weight: 800;
+    }
+
+    .btn-primary:hover {
+      background: #e69d00;
+      color: #000;
+    }
+
+    a {
+      color: #5b63ff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #001233;
+    }
+
+    
+  </style>
+
+</head>
+
+<body>
+
+
+
+  <!-- 🔥 SPACE FIX -->
+  <div class="top-spacing"></div>
+
+  
+
+  <!-- LOGIN FORM -->
+  <div class="main-container">
+
+    <div class="card">
+
+      <div class="text-center">
+        <div class="login-badge">🔐 Admin Access</div>
+      </div>
+
+      <h3>Admin Login</h3>
+      <p class="subtitle">Login to manage your SmartCart dashboard.</p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+      <div class="alert alert-danger">{{ message }}</div>
+      {% endfor %}
+      {% endwith %}
+
+      <form method="POST" action="/admin-login">
+
+        <div class="mb-3">
+          <label>Email</label>
+          <input type="email" name="email" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label>Password</label>
+          <input type="password" name="password" class="form-control" required>
+        </div>
+
+        <button class="btn btn-primary w-100">Login</button>
+
+      </form>
+
+      <div class="text-center mt-3">
+        <p class="text-dark mb-1">Don't have an account? <a href="/admin-signup">Signup</a></p>
+        <p class="text-dark">Forgot password? <a href="/admin/forgot">Forgot password</a></p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+{% endblock %}

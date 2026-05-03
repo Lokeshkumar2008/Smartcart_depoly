@@ -1,0 +1,144 @@
+{% extends "admin/ad_base.html" %}
+
+{% block title %}Verify OTP - SmartCart{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* ❌ DO NOT TOUCH BODY */
+
+/* ===== FULL PAGE BACKGROUND ===== */
+.page-wrapper {
+    background: #eef1f5;
+    min-height: calc(100vh - 120px);
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== CARD ===== */
+.auth-card {
+    width: 100%;
+    max-width: 500px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 40px 35px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+/* ===== BADGE ===== */
+.badge-top {
+    background: #fff3cd;
+    color: #b45309;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: inline-block;
+}
+
+/* ===== TITLE ===== */
+.title {
+    font-size: 30px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 20px;
+}
+
+/* ===== INPUT ===== */
+.form-control {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.form-control:focus {
+    border-color: #ffb000;
+    box-shadow: 0 0 0 0.2rem rgba(255,176,0,0.25);
+}
+
+/* ===== MAIN BUTTON ===== */
+.btn-main {
+    background: #ffb000;
+    color: #000;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 12px;
+    border: none;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-main:hover {
+    background: #e69d00;
+}
+
+/* ===== SECOND BUTTON ===== */
+.btn-resend {
+    background: #ffb000;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 10px;
+    border: none;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-resend:hover {
+    background: #1e4fd6;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .page-wrapper {
+        align-items: flex-start;
+        padding-top: 40px;
+    }
+
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .title {
+        font-size: 24px;
+    }
+}
+
+</style>
+
+<div class="container-fluid page-wrapper">
+
+    <div class="auth-card">
+
+        <div class="badge-top">🔐 OTP Verification</div>
+
+        <h3 class="title">Verify OTP</h3>
+
+        <form method="POST" action="/admin/verify">
+
+            <div class="mb-3 text-start">
+                <label>Enter OTP</label>
+                <input type="text" name="otp" class="form-control" placeholder="Enter 6-digit OTP" required>
+            </div>
+
+            <button type="submit" class="btn-main">
+                Verify
+            </button>
+
+        </form>
+
+        <button onclick="location.href='/admin/resend-otp'" class="btn-resend">
+            Resend OTP
+        </button>
+
+    </div>
+
+</div>
+
+{% endblock %}

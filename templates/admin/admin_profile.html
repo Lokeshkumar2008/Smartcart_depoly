@@ -1,0 +1,189 @@
+{% extends "admin/ad_base.html" %}
+
+{% block title %}Add Item - SmartCart{% endblock %}
+
+{% block content %}
+
+
+    <style>
+        body {
+            background: #f8f9fa;
+            color: #001233;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding-bottom: 80px;
+        }
+
+        /* NAVBAR FIXED */
+      
+
+        /* FLASH MESSAGE */
+        .flash-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 25px auto 0;
+            padding: 0 15px;
+        }
+
+        .alert {
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        /* MAIN CENTER */
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 15px 60px;
+        }
+
+        /* CARD */
+        .card {
+            width: 100%;
+            max-width: 500px;
+            background: #fff;
+            border-radius: 20px;
+            padding: 38px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+            text-align: center;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .profile-badge {
+            display: inline-block;
+            background: #fff3cd;
+            color: #b36b00;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #001233;
+            font-size: 34px;
+            font-weight: 900;
+            margin-bottom: 25px;
+        }
+
+        label {
+            color: #001233;
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: block;
+            text-align: left;
+        }
+
+        .form-control {
+            background: #fff;
+            border: 1px solid #ddd;
+            color: #333;
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .form-control:focus {
+            border-color: #ffb000;
+            box-shadow: 0 0 0 0.2rem rgba(255,176,0,0.25);
+        }
+
+        .btn-primary {
+            background: #ffb000;
+            color: #000;
+            border-radius: 10px;
+            border: none;
+            padding: 12px;
+            font-weight: 800;
+        }
+
+        .btn-primary:hover {
+            background: #e69d00;
+            color: #000;
+        }
+
+        a {
+            color: #5b63ff;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #001233;
+        }
+
+        img.rounded-circle {
+            border: 3px solid #ffb000 !important;
+        }
+
+      
+    </style>
+
+
+
+    <!-- NAVBAR -->
+
+    <!-- CONTENT -->
+    <div class="container">
+
+        <div class="card shadow p-4 mx-auto">
+
+            <div class="text-center">
+                <div class="profile-badge">👤 Admin Profile</div>
+            </div>
+
+            <h3 class="text-center">Admin Profile</h3>
+
+            <!-- Profile Image -->
+            <div class="text-center mb-3">
+                {% if admin.profile_image %}
+                <img src="{{ url_for('static', filename='uploads/admin/' + admin.profile_image) }}"
+                    class="rounded-circle" width="120" height="120"
+                    style="object-fit: cover;">
+                {% endif %}
+            </div>
+
+            <!-- FORM -->
+            <form method="POST" action="/admin/profile" enctype="multipart/form-data">
+
+                <div class="mb-3">
+                    <label>Name</label>
+                    <input type="text" name="name" value="{{ admin.name }}" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Email</label>
+                    <input type="email" name="email" value="{{ admin.email }}" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>New Password</label>
+                    <input type="password" name="password" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label>Upload Profile Image</label>
+                    <input type="file" name="profile_image" class="form-control">
+                </div>
+
+                <button class="btn btn-primary w-100">Update Profile</button>
+            </form>
+
+            <div class="text-center mt-3">
+                <a href="/admin-dashboard">← Back to Dashboard</a>
+            </div>
+
+        </div>
+
+    </div>
+
+  {% endblock %}

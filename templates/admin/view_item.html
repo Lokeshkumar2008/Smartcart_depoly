@@ -1,0 +1,200 @@
+{% extends "admin/ad_base.html" %}
+
+{% block title %}Add Item - SmartCart{% endblock %}
+
+{% block content %}
+
+<style>
+body {
+    background: #f8f9fa;
+    color: #001233;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding-top: 105px;
+    padding-bottom: 80px;
+}
+
+
+
+.logout-link {
+    color: #ff3b30 !important;
+}
+
+/* FLASH MESSAGE */
+.flash-container {
+    position: fixed;
+    top: 95px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 450px;
+    padding: 0 15px;
+    z-index: 9999;
+}
+
+.alert {
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+}
+
+/* MAIN */
+.main-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 15px;
+}
+
+.product-card {
+    width: 100%;
+    max-width: 600px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px;
+    border: none;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.view-badge {
+    display: inline-block;
+    background: #fff3cd;
+    color: #b36b00;
+    padding: 8px 18px;
+    border-radius: 25px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    color: #001233;
+    font-size: 34px;
+    font-weight: 900;
+    margin-bottom: 25px;
+}
+
+.product-img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 3px solid #ffb000;
+    padding: 5px;
+    background: #fff;
+}
+
+.product-info p {
+    color: #64748b;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.product-info strong {
+    color: #001233;
+}
+
+.btn-secondary {
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    padding: 10px 22px;
+}
+
+.btn-secondary:hover {
+    background: #333;
+    color: #fff;
+}
+
+.btn-warning {
+    background: #ffb000;
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    font-weight: 800;
+    padding: 10px 22px;
+}
+
+.btn-warning:hover {
+    background: #e69d00;
+    color: #000;
+}
+
+/* FOOTER */
+
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 90px;
+    }
+
+
+    .flash-container {
+        top: 85px;
+    }
+
+    .product-card {
+        padding: 25px 20px;
+    }
+
+    .product-card h3 {
+        font-size: 26px;
+    }
+
+    .product-img {
+        width: 160px;
+        height: 160px;
+    }
+
+   
+}
+</style>
+
+
+
+
+<!-- CONTENT -->
+<div class="main-content">
+
+    <div class="product-card">
+
+        <div class="text-center">
+            <div class="view-badge">👁 Product Details</div>
+        </div>
+
+        <h3 class="text-center">Product Details</h3>
+
+        <div class="text-center mb-4">
+            <img src="/static/uploads/product_images/{{ product.image }}"
+                 class="product-img shadow">
+        </div>
+
+        <div class="product-info">
+            <p><strong>Name:</strong> {{ product.name }}</p>
+            <p><strong>Description:</strong> {{ product.description }}</p>
+            <p><strong>Category:</strong> {{ product.category }}</p>
+            <p><strong>Price:</strong> ₹{{ product.price }}</p>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="/admin/item-list" class="btn btn-secondary">Back</a>
+            <a href="/admin/update-item/{{ product.product_id }}" class="btn btn-warning">Update</a>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+{% endblock %}

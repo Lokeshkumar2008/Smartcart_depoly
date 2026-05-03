@@ -1,0 +1,96 @@
+{% extends "admin/ad_base.html" %}
+
+{% block title %}Add Item - SmartCart{% endblock %}
+
+{% block content %}
+
+<style>
+/* CENTER CONTENT */
+.form-container {
+    min-height: calc(100vh - 130px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CARD DESIGN */
+.custom-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 35px;
+    max-width: 550px;
+    width: 100%;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+/* TITLE */
+.custom-card h3 {
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+/* INPUT */
+.form-control {
+    border-radius: 10px;
+    padding: 10px;
+}
+
+/* BUTTON */
+.btn-custom {
+    background: #ffc107;
+    border: none;
+    font-weight: 700;
+    border-radius: 10px;
+}
+
+.btn-custom:hover {
+    background: #e0a800;
+}
+</style>
+
+<div class="form-container">
+
+    <div class="custom-card">
+
+        <h3 class="text-center">Add Item</h3>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label class="fw-bold">Item Name</label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="fw-bold">Description</label>
+                <textarea name="description" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="fw-bold">Category</label>
+                <input type="text" name="category" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label class="fw-bold">Price</label>
+                <input type="number" name="price" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label class="fw-bold">Upload Image</label>
+                <input type="file" name="image" class="form-control">
+            </div>
+
+            <button class="btn btn-custom w-100">Add Item</button>
+
+            <div class="text-center mt-3">
+                <a href="/admin/item-list">← Back to Products</a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

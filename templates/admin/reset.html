@@ -1,0 +1,142 @@
+{% extends "admin/ad_base.html" %}
+
+{% block title %}Reset Password - SmartCart{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* ===== BACKGROUND ===== */
+.main-container {
+    background: #eef1f5;
+    padding: 60px 20px;
+}
+
+/* ===== CENTER ===== */
+.center-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 75vh;
+}
+
+/* ===== CARD ===== */
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 35px 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+/* ===== BADGE ===== */
+.badge-top {
+    background: #fff3cd;
+    color: #b45309;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+/* ===== TITLE ===== */
+.auth-card h3 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 20px;
+}
+
+/* ===== INPUT ===== */
+.form-control {
+    border-radius: 12px;
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+
+.form-control:focus {
+    border-color: #ffb000;
+    box-shadow: 0 0 0 0.2rem rgba(255,176,0,0.25);
+}
+
+/* ===== BUTTON ===== */
+.btn-main {
+    width: 100%;
+    background: #ffb000;
+    color: #000;
+    border-radius: 12px;
+    font-weight: 700;
+    padding: 12px;
+    border: none;
+    margin-top: 10px;
+}
+
+.btn-main:hover {
+    background: #e69d00;
+}
+
+/* ===== LINK ===== */
+.link a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.link a:hover {
+    text-decoration: underline;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .center-box {
+        align-items: flex-start;
+        padding-top: 40px;
+    }
+}
+
+</style>
+
+<div class="container main-container">
+
+    <div class="center-box">
+
+        <div class="auth-card">
+
+            <div class="badge-top">🔐 Reset Password</div>
+
+            <h3>Create New Password</h3>
+
+            <!-- ✅ FIXED FORM ACTION -->
+            <form method="POST" action="{{ url_for('reset') }}">
+
+                <div class="mb-3 text-start">
+                    <label>New Password</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+
+                <div class="mb-3 text-start">
+                    <label>Confirm Password</label>
+                    <input type="password" name="confirm_password" class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn-main">
+                    Reset Password
+                </button>
+
+            </form>
+
+            <!-- ✅ FIXED LOGIN LINK -->
+            <div class="link text-center mt-3">
+                <a href="{{ url_for('admin_login') }}">Back to Login</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

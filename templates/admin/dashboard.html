@@ -1,0 +1,423 @@
+{% extends "admin/ad_base.html" %}
+
+{% block title %}Add Item - SmartCart{% endblock %}
+
+{% block content %}
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f8f9fa;
+    color: #001233;
+    min-height: 100vh;
+    padding-bottom: 90px;
+}
+
+/* HEADER */
+
+/* MAIN */
+.main {
+    padding: 35px 8%;
+}
+
+/* MARQUEE */
+
+/* REMOVE ANY CONTAINER PUSH */
+.main-content,
+.container {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* OFFER BAR FIX */
+.offer-bar {
+    background: #ffb000;
+    color: #000;
+    font-weight: 800;
+    padding: 12px 20px;
+border-radius: 10px;
+    width: 100%;
+    margin: 0;   /* important */
+
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+/* HERO */
+.hero-box {
+    background: #fff;
+    border-radius: 18px;
+    padding: 42px;
+    margin-bottom: 35px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.badge-admin {
+    display: inline-block;
+    background: #fff3cd;
+    color: #b36b00;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.hero-box h1 {
+    font-size: 42px;
+    font-weight: 900;
+    color: #001233;
+}
+
+.hero-box p {
+    color: #64748b;
+    font-size: 18px;
+}
+
+.btn-orange {
+    background: #ffb000;
+    color: #000;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 12px 22px;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+}
+
+.btn-orange:hover {
+    background: #e69d00;
+    color: #000;
+}
+
+.btn-dark-custom {
+    background: #111;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 12px 22px;
+    text-decoration: none;
+    display: inline-block;
+    margin-left: 10px;
+}
+
+.btn-dark-custom:hover {
+    background: #333;
+    color: #fff;
+}
+
+/* SECTION */
+.section-title {
+    margin-bottom: 22px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    font-weight: 900;
+    color: #001233;
+}
+
+.section-title p {
+    color: #64748b;
+    font-size: 17px;
+}
+
+/* CARDS */
+.info-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 30px;
+    min-height: 220px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+}
+
+.icon-box {
+    width: 55px;
+    height: 55px;
+    background: #fff4d6;
+    color: #ff9d00;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.info-card h3 {
+    font-size: 34px;
+    font-weight: 900;
+    color: #001233;
+}
+
+.info-card h4 {
+    font-weight: 800;
+    color: #001233;
+}
+
+.info-card p {
+    color: #64748b;
+}
+
+/* PRIORITY */
+.priority-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    height: 100%;
+}
+
+.priority-item {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.priority-item:last-child {
+    border-bottom: none;
+}
+
+.priority-item i {
+    color: #ff9d00;
+    font-size: 20px;
+}
+
+.priority-item strong {
+    display: block;
+    color: #001233;
+    font-size: 17px;
+}
+
+.priority-item span {
+    color: #64748b;
+}
+
+/* PROGRESS */
+.progress {
+    height: 11px;
+    border-radius: 20px;
+}
+
+.progress-bar {
+    background: #ffb000;
+}
+@media (max-width: 576px) {
+    .hero-box .mt-4 a {
+        display: block;
+        width: 100%;
+        margin-bottom: 12px; /* gap between buttons */
+    }
+
+    .hero-box .mt-4 a:last-child {
+        margin-bottom: 0;
+    }
+}
+
+</style>
+
+
+
+<div class="offer-bar">
+    <marquee>
+        ⚙️ Admin Panel | Manage products, orders & users efficiently | Keep inventory updated | Monitor sales performance 📊
+    </marquee>
+</div>
+
+<div class="main">
+
+    <div class="hero-box">
+        <div class="badge-admin">
+            <i class="bi bi-speedometer2"></i> Admin Dashboard
+        </div>
+
+        <h1>Welcome, {{ admin_name }} 👋</h1>
+        <p>Manage products, orders, customers and your ecommerce workflow from one premium dashboard.</p>
+
+        <div class="mt-4">
+            <a href="/admin/add-item" class="btn-orange">
+                <i class="bi bi-plus-circle"></i> Add Product
+            </a>
+            <a href="/admin/orders" class="btn-dark-custom">
+                <i class="bi bi-bag-check"></i> View Orders
+            </a>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <h2>Business Overview</h2>
+        <p>Here's your SmartCart admin dashboard overview.</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="info-card">
+                <div class="icon-box"><i class="bi bi-box-seam"></i></div>
+                <h3>{{ total_products or 0 }}</h3>
+                <h4>Total Products</h4>
+                <p>Manage active product listings</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="info-card">
+                <div class="icon-box"><i class="bi bi-cart-check"></i></div>
+                <h3>Orders</h3>
+                <h4>Customer Orders</h4>
+                <p>Track customer purchases</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="info-card">
+                <div class="icon-box"><i class="bi bi-people"></i></div>
+                <h3>Users</h3>
+                <h4>Customers</h4>
+                <p>Monitor user activity</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="info-card">
+                <div class="icon-box"><i class="bi bi-currency-rupee"></i></div>
+                <h3>Sales</h3>
+                <h4>Revenue</h4>
+                <p>Analyze store performance</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <h2>Administration Modules</h2>
+        <p>Access important ecommerce management sections.</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="info-card">
+                <div class="icon-box"><i class="bi bi-plus-square"></i></div>
+                <h4>Add Product</h4>
+                <p>Create new product listing with price, category, image and stock information.</p>
+                <a href="/admin/add-item" class="btn-orange">Add Product</a>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="info-card">
+                <div class="icon-box"><i class="bi bi-boxes"></i></div>
+                <h4>Manage Products</h4>
+                <p>Edit, update or remove existing products from your ecommerce store.</p>
+                <a href="/admin/item-list" class="btn-orange">View Products</a>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="info-card">
+                <div class="icon-box"><i class="bi bi-receipt"></i></div>
+                <h4>Manage Orders</h4>
+                <p>View customer orders, payment details, delivery status and invoices.</p>
+                <a href="/admin/orders" class="btn-orange">View Orders</a>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="info-card">
+                <div class="icon-box"><i class="bi bi-person-circle"></i></div>
+                <h4>Admin Profile</h4>
+                <p>Update your personal admin details and account information.</p>
+                <a href="/admin/profile" class="btn-orange">Profile</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="priority-card">
+                <h3 class="fw-bold mb-2">Recent Admin Priorities</h3>
+                <p class="text-muted">Recommended actions for a professional ecommerce workflow.</p>
+
+                <div class="priority-item">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <div>
+                        <strong>Update product stock availability</strong>
+                        <span>Keep inventory accurate to avoid order issues.</span>
+                    </div>
+                </div>
+
+                <div class="priority-item">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <div>
+                        <strong>Review pending customer orders</strong>
+                        <span>Process new orders quickly for better customer satisfaction.</span>
+                    </div>
+                </div>
+
+                <div class="priority-item">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <div>
+                        <strong>Improve product images and descriptions</strong>
+                        <span>Professional listings increase customer trust.</span>
+                    </div>
+                </div>
+
+                <div class="priority-item">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <div>
+                        <strong>Monitor pricing and offers</strong>
+                        <span>Maintain competitive pricing across all categories.</span>
+                    </div>
+                </div>
+
+                <div class="priority-item">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <div>
+                        <strong>Check customer profile activity</strong>
+                        <span>Maintain smooth customer support and account handling.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="priority-card">
+                <h3 class="fw-bold mb-2">Store Performance</h3>
+                <p class="text-muted">Premium ecommerce administration summary.</p>
+
+                <div class="d-flex justify-content-between fw-bold mt-4">
+                    <span>Product Management</span>
+                    <span>85%</span>
+                </div>
+                <div class="progress mb-4">
+                    <div class="progress-bar" style="width:85%"></div>
+                </div>
+
+                <div class="d-flex justify-content-between fw-bold">
+                    <span>Order Processing</span>
+                    <span>72%</span>
+                </div>
+                <div class="progress mb-4">
+                    <div class="progress-bar" style="width:72%"></div>
+                </div>
+
+                <div class="d-flex justify-content-between fw-bold">
+                    <span>Customer Experience</span>
+                    <span>90%</span>
+                </div>
+                <div class="progress mb-4">
+                    <div class="progress-bar" style="width:90%"></div>
+                </div>
+
+                <a href="/admin/orders" class="btn-orange mt-3">Review Store Activity</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+{% endblock %}

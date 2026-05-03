@@ -1,0 +1,52 @@
+{% extends "base_auth.html" %}
+
+{% block title %}Verify OTP - SmartCart{% endblock %}
+{% block meta_description %}Verify your OTP to complete SmartCart registration.{% endblock %}
+
+{% block nav_brand %}🛒 SmartCart{% endblock %}
+
+{% block content %}
+    <div class="card-icon teal">✉️</div>
+    <h1>Verify Your Email</h1>
+    <p class="subtitle">Enter the 6-digit OTP sent to your email, then create a secure password.</p>
+
+    <form method="POST" action="/user-verify-otp" id="otpForm">
+        <div class="form-group">
+            <label for="otp">OTP Code</label>
+            <input class="otp-input" type="text" id="otp" name="otp" maxlength="6" placeholder="••••••" required autocomplete="off">
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="form-group">
+            <label for="password">Create Password</label>
+            <input type="password" id="password" name="password" placeholder="Minimum 6 characters" required>
+            <p class="password-hint">Use at least 6 characters for a strong password.</p>
+        </div>
+
+        <div class="form-group">
+            <label for="confirm_password">Confirm Password</label>
+            <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter password" required>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Verify & Create Account →</button>
+    </form>
+
+    <p class="footer-link">Wrong email? <a href="/user-signup">Go back</a></p>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('otp').addEventListener('input', function() {
+        this.value = this.value.replace(/[^0-9]/g, '');
+    });
+    document.getElementById('otpForm').addEventListener('submit', function(e) {
+        const pw = document.getElementById('password').value;
+        const cpw = document.getElementById('confirm_password').value;
+        if (pw !== cpw) { e.preventDefault(); alert('Passwords do not match!'); return; }
+        const btn = document.getElementById('submitBtn');
+        btn.textContent = 'Verifying...';
+        btn.disabled = true;
+    });
+</script>
+{% endblock %}

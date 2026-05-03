@@ -1,0 +1,147 @@
+{% extends "admin/ad_base.html" %}
+
+{% block title %}Add Item - SmartCart{% endblock %}
+
+{% block content %}
+
+    <style>
+
+        /* FLASH MESSAGE */
+        .flash-container {
+            position: fixed;
+            top: 95px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 450px;
+            padding: 0 15px;
+            z-index: 9999;
+        }
+
+        .alert {
+            border-radius: 10px;
+            font-weight: 600;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+        }
+
+        /* MAIN */
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 15px;
+        }
+
+        /* CARD */
+        .card-box {
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            border-radius: 20px;
+            background: #fff;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .forgot-badge {
+            display: inline-block;
+            background: #fff3cd;
+            color: #b36b00;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .title {
+            margin-bottom: 25px;
+            font-weight: 900;
+            font-size: 34px;
+            color: #001233;
+        }
+
+        label {
+            color: #001233;
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: block;
+            text-align: left;
+        }
+
+        .form-control {
+            background: #fff;
+            border: 1px solid #ddd;
+            color: #333;
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .form-control:focus {
+            border-color: #ffb000;
+            box-shadow: 0 0 0 0.2rem rgba(255,176,0,0.25);
+        }
+
+        .btn-custom {
+            background: #ffb000;
+            color: #000;
+            font-weight: 800;
+            border-radius: 10px;
+            padding: 12px;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-custom:hover {
+            background: #e69d00;
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        .link a {
+            color: #5b63ff;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .link a:hover {
+            color: #001233;
+        }
+
+   
+    </style>
+
+    <!-- NAVBAR -->
+   
+
+    <!-- MAIN -->
+    <div class="main-content">
+        <div class="card-box">
+
+            <div class="forgot-badge">🔐 Password Help</div>
+
+            <h3 class="title">Forgot Password</h3>
+
+            <form method="POST">
+                <div class="mb-3">
+                    <label>Email Address</label>
+                    <input type="email" name="email" class="form-control" placeholder="Enter your email" required>
+                </div>
+
+                <button type="submit" class="btn btn-custom w-100">Send OTP</button>
+            </form>
+
+            <div class="link text-center mt-3">
+                <a href="/admin-login">Back to Login</a>
+            </div>
+        </div>
+    </div>
+
+
+
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base_auth.html" %}
+
+{% block title %}About - SmartCart{% endblock %}
+
+{% block content %}
+
+<style>
+/* 🔥 OVERRIDE SMALL CARD */
+.main-content .card {
+    max-width: 900px !important;   /* bigger width */
+    width: 100%;
+    padding: 40px;
+    text-align: center;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+    margin: 0 auto;
+}
+
+/* 🔥 RESPONSIVE */
+@media (max-width: 768px) {
+    .main-content .card {
+        max-width: 95% !important;
+        padding: 25px;
+    }
+}
+
+/* TEXT */
+h1 {
+    color: #4f46e5;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #475569;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: 0 auto 15px;
+    font-size: 1.1rem;
+}
+</style>
+
+<h1>About SmartCart</h1>
+
+<p>
+    Welcome to <strong>SmartCart</strong> 💜 — your smart and stylish way to shop online.
+    Designed with simplicity and elegance, SmartCart brings together technology and comfort.
+</p>
+
+<p>
+    Whether you're browsing products or managing your cart, everything feels effortless.
+    The platform focuses on speed, security, and a smooth experience.
+</p>
+
+<p>
+    SmartCart is built for modern users — responsive, clean, and easy to use on all devices.
+</p>
+
+<p>
+    Our goal is to make shopping simple, smart, and enjoyable 💫 with future AI features.
+</p>
+
+<p>
+    Thank you for being part of SmartCart ✨
+</p>
+
+{% endblock %}

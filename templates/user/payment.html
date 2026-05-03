@@ -1,0 +1,160 @@
+{% extends "base_auth.html" %}
+
+{% block title %}Secure Checkout - SmartCart{% endblock %}
+
+{% block content %}
+<style>
+/* SECURE CHECKOUT HEADER */
+.checkout-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.checkout-icon {
+    font-size: 56px;
+    margin-bottom: 15px;
+    display: inline-block;
+    color: #0f172a;
+}
+
+.checkout-header h2 {
+    font-size: 26px;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.checkout-header p {
+    font-size: 14px;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+/* AMOUNT BOX */
+.amount-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.amount-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.amount-value {
+    font-size: 36px;
+    font-weight: 900;
+    color: #10b981;
+}
+
+/* ACTION BUTTON */
+.btn-pay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px;
+    background: #000;
+    color: #fff !important;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-pay:hover {
+    background: #333;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.secure-badge {
+    text-align: center;
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+</style>
+
+<div class="checkout-header">
+    <div class="checkout-icon">💳</div>
+    <h2>Complete Payment</h2>
+    <p>🔒 256-bit Secure Encrypted Checkout</p>
+</div>
+
+<div class="amount-box">
+    <span class="amount-label">Total Amount Due</span>
+    <div class="amount-value">₹{{ "{:,.2f}".format(amount) if amount else amount }}</div>
+</div>
+
+<button id="rzp-button" class="btn-pay">
+    Pay Securely Now →
+</button>
+
+<div class="secure-badge">
+    Powered by <strong>Razorpay</strong>
+</div>
+
+<!-- Razorpay -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+var options = {
+    "key": "{{ key_id }}",
+    "amount": "{{ amount * 100 }}",
+    "currency": "INR",
+    "name": "SmartCart",
+    "description": "Order Payment",
+    "order_id": "{{ order_id }}",
+
+    "handler": function (response) {
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = "/verify-payment";
+
+        var fields = {
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_signature: response.razorpay_signature
+        };
+
+        for (var key in fields) {
+            var input = document.createElement("input");
+            input.type = "hidden";
+            input.name = key;
+            input.value = fields[key];
+            form.appendChild(input);
+        }
+
+        document.body.appendChild(form);
+        form.submit();
+    }
+};
+
+var rzp = new Razorpay(options);
+
+document.getElementById("rzp-button").onclick = function(e) {
+    rzp.open();
+    e.preventDefault();
+};
+</script>
+{% endblock %}

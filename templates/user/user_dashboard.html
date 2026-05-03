@@ -1,0 +1,404 @@
+{% extends "base_auth.html" %}
+
+{% block title %}Dashboard - SmartCart{% endblock %}
+
+{% block content %}
+<style>
+/* 🔥 OVERRIDE GLOBAL CARD LAYOUT FOR FULL-WIDTH GRID */
+.main-content .card {
+    max-width: 1300px !important;
+    width: 100%;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+/* FULL-WIDTH SCROLLING MARQUEE */
+.offer-banner {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    background: linear-gradient(90deg, #ff9800, #ffc107);
+    padding: 12px 0;
+    margin-bottom: 40px;
+    margin-top: -20px; /* pull up slightly against main padding */
+    box-shadow: 0 4px 15px rgba(255, 152, 0, 0.2);
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    display: flex;
+}
+
+.offer-track {
+    display: flex;
+    min-width: 200%;
+    animation: scrollMarquee 15s linear infinite;
+}
+
+.offer-text {
+    font-weight: 800;
+    color: #000;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    padding: 0 50px;
+}
+
+@keyframes scrollMarquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+}
+
+/* PURE CSS SLIDING CAROUSEL */
+.slider-container {
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    position: relative;
+    border-radius: 24px;
+    margin-bottom: 40px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.slides {
+    display: flex;
+    width: 300%; /* 3 slides */
+    height: 100%;
+    animation: slideAnimation 15s infinite;
+}
+
+.slide {
+    width: 33.3333%;
+    height: 100%;
+    position: relative;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 8%;
+    color: white;
+}
+
+.hero-overlay h1 {
+    font-size: 52px;
+    font-weight: 900;
+    margin-bottom: 15px;
+    line-height: 1.1;
+}
+
+.hero-overlay p {
+    font-size: 18px;
+    color: #e2e8f0;
+    margin-bottom: 25px;
+    max-width: 450px;
+    line-height: 1.6;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: #ffb000;
+    color: #000 !important;
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 16px;
+    text-decoration: none;
+    transition: all 0.3s;
+    width: fit-content;
+}
+
+.hero-btn:hover {
+    background: #e69d00;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 176, 0, 0.3);
+}
+
+@keyframes slideAnimation {
+    0%, 28% { transform: translateX(0%); }
+    33%, 61% { transform: translateX(-33.3333%); }
+    66%, 95% { transform: translateX(-66.6666%); }
+    100% { transform: translateX(0%); }
+}
+
+/* WELCOME SECTION */
+.greeting {
+    margin-bottom: 40px;
+    padding: 0 10px;
+}
+
+.greeting h2 {
+    font-size: 32px;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.greeting p {
+    font-size: 16px;
+    color: #64748b;
+}
+
+/* TRENDING PRODUCTS */
+.section-title {
+    font-size: 26px;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 25px;
+    padding: 0 10px;
+}
+
+.trending-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.trending-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.trending-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    border-color: #cbd5e1;
+}
+
+.trending-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 18px;
+}
+
+.trending-card h5 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.trending-card p {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.btn-shop {
+    display: block;
+    text-align: center;
+    background: #f1f5f9;
+    color: #0f172a !important;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.btn-shop:hover {
+    background: #0f172a;
+    color: #ffffff !important;
+}
+
+/* DASHBOARD CARDS */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.dash-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.dash-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.dash-card h5 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+.dash-card p {
+    font-size: 15px;
+    color: #64748b;
+    margin-bottom: 25px;
+    line-height: 1.6;
+    flex: 1;
+}
+
+.btn-dash {
+    background: #000;
+    color: #fff !important;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.btn-dash:hover {
+    background: #333;
+    transform: translateY(-2px);
+}
+
+.btn-dash.outline {
+    background: transparent;
+    color: #0f172a !important;
+    border: 2px solid #e2e8f0;
+}
+
+.btn-dash.outline:hover {
+    border-color: #0f172a;
+    background: #f8fafc;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .slider-container {
+        height: 300px;
+    }
+    
+    .hero-overlay h1 {
+        font-size: 36px;
+    }
+    
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<!-- FULL WIDTH SCROLLING MARQUEE -->
+<div class="offer-banner">
+    <div class="offer-track">
+        <!-- Duplicate text twice for seamless infinite scroll -->
+        <span class="offer-text">🔥 Special Offer! Up to 50% OFF on selected products | Free Delivery 🚚 | Limited Time Only ⏳</span>
+        <span class="offer-text">🔥 Special Offer! Up to 50% OFF on selected products | Free Delivery 🚚 | Limited Time Only ⏳</span>
+    </div>
+</div>
+
+<!-- PURE CSS SLIDING CAROUSEL -->
+<div class="slider-container">
+    <div class="slides">
+        <!-- Slide 1 -->
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1400" alt="Big Sale">
+            <div class="hero-overlay">
+                <h1>Big Sale<br>50% OFF</h1>
+                <p>Shop the absolute best deals available right now exclusively on SmartCart.</p>
+                <a href="/user/products" class="hero-btn">Shop Now →</a>
+            </div>
+        </div>
+        
+        <!-- Slide 2 -->
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=1400" alt="New Arrivals">
+            <div class="hero-overlay">
+                <h1>New Arrivals</h1>
+                <p>Explore our latest collection of premium fashion and lifestyle products.</p>
+                <a href="/user/products" class="hero-btn">Discover More →</a>
+            </div>
+        </div>
+        
+        <!-- Slide 3 -->
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1400" alt="Trending">
+            <div class="hero-overlay">
+                <h1>Trending Now</h1>
+                <p>Grab the top-selling items everyone is talking about at unbeatable prices.</p>
+                <a href="/user/products" class="hero-btn">View Trending →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- GREETING -->
+<div class="greeting">
+    <h2>Welcome back, {{ user_name }} 👋</h2>
+    <p>Here is your SmartCart dashboard overview.</p>
+</div>
+
+<!-- TRENDING PRODUCTS -->
+<h3 class="section-title">Trending Now</h3>
+<div class="trending-grid">
+    <div class="trending-card">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Sports Shoes">
+        <h5>Premium Sports Shoes</h5>
+        <p>Maximum comfort meets modern style.</p>
+        <a href="/user/products" class="btn-shop">Shop Now</a>
+    </div>
+
+    <div class="trending-card">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Smart Watch">
+        <h5>Advanced Smart Watch</h5>
+        <p>Track your life with premium aesthetics.</p>
+        <a href="/user/products" class="btn-shop">Shop Now</a>
+    </div>
+
+    <div class="trending-card">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500" alt="Smart Phone">
+        <h5>Next-Gen Smartphone</h5>
+        <p>Discover our latest mobile deals today.</p>
+        <a href="/user/products" class="btn-shop">Shop Now</a>
+    </div>
+
+    <div class="trending-card">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=500" alt="Fashion Wear">
+        <h5>Exclusive Fashion</h5>
+        <p>Stay ahead with trendy apparel styles.</p>
+        <a href="/user/products" class="btn-shop">Shop Now</a>
+    </div>
+</div>
+
+<!-- DASHBOARD ACTIONS -->
+<h3 class="section-title">Quick Actions</h3>
+<div class="dashboard-grid">
+    <div class="dash-card">
+        <div class="dash-icon">🛍️</div>
+        <h5>Browse Products</h5>
+        <p>Explore thousands of products, search by category, and find exactly what you need.</p>
+        <a href="/user/products" class="btn-dash">View Catalog</a>
+    </div>
+
+    <div class="dash-card">
+        <div class="dash-icon">👤</div>
+        <h5>My Profile</h5>
+        <p>Update your personal information, manage your delivery addresses, and account details.</p>
+        <a href="/user/profile" class="btn-dash outline">Edit Profile</a>
+    </div>
+</div>
+
+{% endblock %}

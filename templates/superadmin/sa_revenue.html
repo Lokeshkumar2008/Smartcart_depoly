@@ -1,0 +1,235 @@
+{% extends "superadmin/base_superadmin.html" %}
+
+{% block content %}
+
+<style>
+    .revenue-page {
+        padding: 40px 0;
+    }
+
+    .page-header {
+        margin-bottom: 35px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .page-header h2 {
+        margin: 0;
+        font-weight: 900;
+        font-size: 28px;
+        color: #0f172a;
+        letter-spacing: -0.5px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .page-header p {
+        margin: 8px 0 0 0;
+        color: #64748b;
+        font-size: 15px;
+    }
+
+    .summary-card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 30px 40px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        margin-bottom: 30px;
+    }
+
+    .summary-icon {
+        width: 68px;
+        height: 68px;
+        background: #ecfdf5;
+        color: #10b981;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        flex-shrink: 0;
+    }
+
+    .summary-details h4 {
+        color: #64748b;
+        margin: 0 0 5px 0;
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .summary-details h2 {
+        color: #0f172a;
+        font-weight: 900;
+        font-size: 42px;
+        margin: 0;
+        letter-spacing: -1px;
+    }
+
+    .table-card {
+        background: #ffffff;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        overflow: hidden;
+    }
+
+    .table-card-header {
+        padding: 20px 24px;
+        border-bottom: 1px solid #e2e8f0;
+        background: #f8fafc;
+    }
+
+    .table-card-header h5 {
+        margin: 0;
+        font-weight: 800;
+        font-size: 16px;
+        color: #0f172a;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .custom-table {
+        margin-bottom: 0;
+        vertical-align: middle;
+        white-space: nowrap;
+        width: 100%;
+    }
+
+    .custom-table thead th {
+        color: #64748b;
+        padding: 16px 24px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        border-bottom: 1px solid #e2e8f0;
+        background: #ffffff;
+    }
+
+    .custom-table tbody td {
+        padding: 18px 24px;
+        font-size: 14px;
+        color: #475569;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .custom-table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    .admin-name {
+        font-weight: 700;
+        color: #0f172a;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .admin-avatar {
+        width: 32px;
+        height: 32px;
+        background: #eff6ff;
+        color: #3b82f6;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+    }
+
+    .revenue-amount {
+        font-weight: 800;
+        color: #10b981;
+        font-size: 15px;
+    }
+
+    @media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .summary-card {
+            flex-direction: column;
+            text-align: center;
+            padding: 24px;
+        }
+    }
+</style>
+
+<div class="revenue-page">
+    <div class="container">
+
+        <!-- Header -->
+        <div class="page-header">
+            <div>
+                <h2>
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-primary">
+                        <path d="M12 1v22"></path>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                    Financial Overview
+                </h2>
+                <p>Monitor platform-wide earnings and calculate individual administrator revenue shares.</p>
+            </div>
+        </div>
+
+        <!-- Master Revenue Card -->
+        <div class="summary-card">
+            <div class="summary-icon">
+                <i class="bi bi-wallet2"></i>
+            </div>
+            <div class="summary-details">
+                <h4>Total Platform Gross Volume</h4>
+                <h2>₹{{ "{:,.2f}".format(total_revenue) }}</h2>
+            </div>
+        </div>
+
+        <!-- Admin Revenue Breakdown -->
+        <div class="table-card">
+            <div class="table-card-header">
+                <h5><i class="bi bi-pie-chart-fill text-primary"></i> Revenue Distribution by Administrator</h5>
+            </div>
+
+            <div class="table-responsive">
+                <table class="custom-table text-center">
+                    <thead>
+                        <tr>
+                            <th class="text-start">Administrator Identity</th>
+                            <th>Total Processed Volume</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in admin_revenue %}
+                        <tr>
+                            <td class="admin-name text-start">
+                                <div class="admin-avatar">
+                                    <i class="bi bi-person-fill"></i>
+                                </div>
+                                {{ item.admin_name }}
+                            </td>
+                            <td class="revenue-amount">₹{{ "{:,.2f}".format(item.revenue) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

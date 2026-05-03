@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SmartCart{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}SmartCart - Smart Shopping Platform{% endblock %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #ffb000;
+            --primary-hover: #e69d00;
+            --black: #111;
+            --white: #fff;
+            --background: #f8f9fa;
+            --text-main: #001233;
+            --text-muted: #64748b;
+            --border: #e5e7eb;
+            --success: #16a34a;
+            --danger: #dc2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-top: 100px;
+            /* 🔥 FIX OVERLAP: Space for fixed navbar */
+        }
+
+        /* NAVBAR FIXED */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--black);
+            padding: 22px 45px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #5b63ff;
+        }
+
+        .nav-links a.logout {
+            color: #ff3b30;
+        }
+
+        .cart-btn {
+            background: #fff;
+            color: #000 !important;
+            padding: 8px 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800 !important;
+        }
+
+        .cart-btn:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            background: var(--primary);
+            color: #000;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 14px;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            color: var(--white);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* FLASH MESSAGE */
+        .flash-messages {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 450px;
+            padding: 0 15px;
+            z-index: 9999;
+        }
+
+        .flash {
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+            animation: slideDown 0.3s ease;
+            text-align: center;
+        }
+
+        .flash.success {
+            background: #ecfdf5;
+            color: var(--success);
+            border-left: 5px solid var(--success);
+        }
+
+        .flash.danger {
+            background: #fef2f2;
+            color: var(--danger);
+            border-left: 5px solid var(--danger);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 15px 40px;
+            /* added bottom padding */
+            width: 100%;
+        }
+
+        /* NOTE: You can override .card max-width in your individual templates */
+        .card {
+            background: var(--white);
+            width: 100%;
+            max-width: 500px;
+            /* Default small size for login/register */
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+            animation: fadeIn 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            transition: 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card h1,
+        .card h2,
+        .card h3 {
+            color: var(--text-main);
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: var(--text-main);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            color: #333;
+            background: #eef2f7;
+            font-size: 15px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 0.2rem rgba(255, 176, 0, 0.25);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .btn-submit,
+        button[type="submit"] {
+            width: 100%;
+            background: var(--primary);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover,
+        button[type="submit"]:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        a {
+            color: #5b63ff;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--text-main);
+        }
+
+        .footer-link {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-muted);
+        }
+
+        /* PROFESSIONAL FOOTER */
+        footer.site-footer {
+            background: #0f172a;
+            /* Deep premium slate */
+            color: #94a3b8;
+            padding: 60px 40px 30px;
+            width: 100%;
+            margin-top: auto;
+            border-top: 4px solid var(--primary);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h2 {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            max-width: 320px;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .footer-links-group h4 {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(3px);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-bottom p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .dev-credit {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+        }
+
+        .dev-credit span {
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 85px;
+            }
+
+            .navbar {
+                padding: 18px 22px;
+                flex-wrap: wrap;
+            }
+
+            .navbar-brand {
+                font-size: 22px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+                margin-top: 18px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .flash-messages {
+                top: 85px;
+            }
+
+            .card {
+                padding: 28px 20px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+
+            .footer-brand p {
+                margin: 0 auto;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/user-dashboard" class="navbar-brand">🛒 SmartCart</a>
+
+        <a href="#" class="menu-toggle" onclick="toggleMenu(event)">☰</a>
+
+        <div class="nav-links" id="navLinks">
+            {% if session.get('user_id') %}
+            <a href="/user-dashboard">Dashboard</a>
+            <a href="/user/products">Shop</a>
+            <a href="/user/profile">Profile</a>
+            <a href="/user/my-orders">Orders</a>
+            <a href="/user/cart" class="cart-btn">
+                🛒 Cart <span class="cart-count">{{ cart_count | default('0') }}</span>
+            </a>
+            <a href="/user-logout" class="logout">Logout</a>
+            {% else %}
+            <a href="/">Home</a>
+
+            <a href="/user/contact">Contact</a>
+            <a href="/user/about">About</a>
+          
+            <a href="/user-signup">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- FLASH MESSAGES -->
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+        {% endwith %}
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="card">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>🛒 SmartCart</h2>
+                <p>Your premium destination for the best products, unbeatable prices, and lightning-fast delivery.</p>
+            </div>
+
+            <div class="footer-links-group">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="/user/products">Shop Products</a></li>
+                    <li><a href="/user/about">About Us</a></li>
+                    <li><a href="/user/contact">Contact Support</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-group">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 SmartCart. All rights reserved.</p>
+            <div class="dev-credit">
+                Developed with 💛 by <span>G.LOKESH</span>
+            </div>
+        </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+
+    <script>
+        function toggleMenu(e) {
+            e.preventDefault();
+            document.getElementById("navLinks").classList.toggle("active");
+        }
+
+        setTimeout(() => {
+            document.querySelectorAll('.flash').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-8px)';
+                setTimeout(() => el.remove(), 300);
+            });
+        }, 3000);
+    </script>
+
+</body>
+
+</html>

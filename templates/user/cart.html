@@ -1,0 +1,450 @@
+{% extends "base_auth.html" %}
+
+{% block title %}Your Cart - SmartCart{% endblock %}
+
+{% block content %}
+
+<style>
+/* 🔥 OVERRIDE GLOBAL CARD LAYOUT FOR CART */
+.main-content .card {
+    max-width: 1200px !important;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 50px !important;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    border: 1px solid #e2e8f0;
+}
+
+/* HEADER SECTION */
+.cart-header {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.cart-header h1 {
+    font-size: 32px;
+    font-weight: 900;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cart-header p {
+    font-size: 16px;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+/* EMPTY STATE */
+.empty-cart-state {
+    text-align: center;
+    padding: 60px 20px;
+    background: #f8fafc;
+    border-radius: 20px;
+    border: 2px dashed #cbd5e1;
+    margin-top: 20px;
+}
+
+.empty-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.empty-cart-state p {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 25px;
+}
+
+/* TABLE DESIGN */
+.cart-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 40px;
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 800px;
+}
+
+.cart-table th {
+    background: #f8fafc;
+    color: #64748b;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    padding: 16px 20px;
+    text-align: left;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.cart-table th:first-child { border-top-left-radius: 12px; border-left: 1px solid #e2e8f0; }
+.cart-table th:last-child { border-top-right-radius: 12px; border-right: 1px solid #e2e8f0; text-align: center; }
+
+.cart-table td {
+    padding: 24px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+/* PRODUCT CELL */
+.product-cell {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.cart-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.product-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.price-text {
+    font-size: 16px;
+    font-weight: 700;
+    color: #64748b;
+}
+
+.total-text {
+    font-size: 18px;
+    font-weight: 900;
+    color: #10b981;
+}
+
+/* CHECKBOX */
+.custom-checkbox {
+    width: 22px;
+    height: 22px;
+    accent-color: #ffb000;
+    cursor: pointer;
+    transform: translateY(2px);
+}
+
+/* QUANTITY CONTROLS */
+.qty-box {
+    display: inline-flex;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.btn-qty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    color: #0f172a;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.btn-qty:hover {
+    background: #e2e8f0;
+}
+
+.qty-val {
+    width: 40px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 15px;
+    color: #0f172a;
+}
+
+/* ACTION BUTTONS */
+.btn-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #fff1f2;
+    color: #e11d48;
+    text-decoration: none;
+    transition: all 0.3s;
+    margin: 0 auto;
+}
+
+.btn-remove:hover {
+    background: #e11d48;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.2);
+}
+
+/* BOTTOM SUMMARY */
+.cart-summary {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.summary-left {
+    display: flex;
+    align-items: center;
+}
+
+.btn-continue {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s;
+}
+
+.btn-continue:hover {
+    color: #0f172a;
+}
+
+.summary-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.grand-total-label {
+    font-size: 16px;
+    font-weight: 700;
+    color: #64748b;
+    margin-right: 10px;
+}
+
+.grand-total-value {
+    font-size: 32px;
+    font-weight: 900;
+    color: #10b981;
+}
+
+.btn-pay {
+    background: #ffb000;
+    color: #000000;
+    padding: 16px 36px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 900;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 20px rgba(255, 176, 0, 0.2);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-pay:hover:not(:disabled) {
+    background: #e69d00;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(255, 176, 0, 0.3);
+}
+
+.btn-pay:disabled {
+    background: #e2e8f0;
+    color: #94a3b8;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .main-content .card {
+        padding: 30px 20px !important;
+        border-radius: 16px;
+    }
+    
+    .cart-summary {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    
+    .summary-right {
+        flex-direction: column;
+        gap: 20px;
+        align-items: stretch;
+    }
+    
+    .btn-pay {
+        width: 100%;
+        justify-content: center;
+    }
+}
+</style>
+
+<div class="cart-header">
+    <div>
+        <h1>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            Shopping Cart
+        </h1>
+        <p>Review your items and proceed to checkout securely.</p>
+    </div>
+</div>
+
+{% if not cart %}
+<div class="empty-cart-state">
+    <span class="empty-icon">🛒</span>
+    <p>Your cart is currently empty.</p>
+    <a href="/user/products" class="btn-pay" style="display: inline-flex; width: auto; text-decoration: none;">
+        Start Shopping
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+    </a>
+</div>
+{% else %}
+
+<form method="POST" action="/user/buy-selected">
+    <div class="cart-table-wrapper">
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th style="width: 60px; text-align: center;">Select</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th style="text-align: center;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pid, item in cart.items() %}
+                <tr>
+                    <td style="text-align: center;">
+                        <input type="checkbox" 
+                               class="custom-checkbox item-check" 
+                               name="selected_items" 
+                               value="{{ pid }}"
+                               data-price="{{ item.price }}" 
+                               data-qty="{{ item.quantity }}">
+                    </td>
+                    <td>
+                        <div class="product-cell">
+                            <img src="/static/uploads/product_images/{{ item.image }}" class="cart-img" alt="{{ item.name }}">
+                            <span class="product-name">{{ item.name }}</span>
+                        </div>
+                    </td>
+                    <td><span class="price-text">₹{{ "{:,.2f}".format(item.price) }}</span></td>
+                    <td>
+                        <div class="qty-box">
+                            <a href="/user/cart/decrease/{{ pid }}" class="btn-qty">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </a>
+                            <span class="qty-val">{{ item.quantity }}</span>
+                            <a href="/user/cart/increase/{{ pid }}" class="btn-qty">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </a>
+                        </div>
+                    </td>
+                    <td><span class="total-text">₹{{ "{:,.2f}".format(item.price * item.quantity) }}</span></td>
+                    <td style="text-align: center;">
+                        <a href="/user/cart/remove/{{ pid }}" class="btn-remove" title="Remove Item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="cart-summary">
+        <div class="summary-left">
+            <a href="/user/products" class="btn-continue">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Continue Shopping
+            </a>
+        </div>
+        <div class="summary-right">
+            <div>
+                <span class="grand-total-label">Selected Total:</span>
+                <span class="grand-total-value">₹<span id="grandTotal">0.00</span></span>
+            </div>
+            <button type="submit" class="btn-pay" id="payBtn" disabled>
+                Proceed to Checkout
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+</form>
+{% endif %}
+
+<script>
+function updateTotal() {
+    let total = 0;
+    let anyChecked = false;
+
+    document.querySelectorAll('.item-check:checked').forEach(item => {
+        let price = parseFloat(item.dataset.price);
+        let qty = parseInt(item.dataset.qty);
+        total += price * qty;
+        anyChecked = true;
+    });
+
+    // Formatting to Indian Rupees style
+    document.getElementById("grandTotal").innerText = total.toLocaleString('en-IN', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+    
+    document.getElementById("payBtn").disabled = !anyChecked;
+}
+
+// Add event listeners to all checkboxes
+document.querySelectorAll('.item-check').forEach(cb => {
+    cb.addEventListener('change', updateTotal);
+});
+
+// Run on page load
+updateTotal();
+</script>
+
+{% endblock %}

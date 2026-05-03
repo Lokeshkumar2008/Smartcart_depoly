@@ -1,0 +1,97 @@
+{% extends "base_auth.html" %}
+
+{% block title %}Login - SmartCart{% endblock %}
+
+
+{% block extra_css %}
+<style>
+
+/* ===== FORCE CENTER FIX ===== */
+.main-content {
+    min-height: calc(100vh - 160px) !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 20px !important;
+}
+
+/* ===== CARD OVERRIDE ===== */
+.main-content .card {
+    width: 100% !important;
+    max-width: 520px !important;
+    background: #fff !important;
+    padding: 40px 35px !important;
+    border-radius: 18px !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+    text-align: center !important;
+}
+
+/* ICON CENTER */
+.card-icon {
+    display: block;
+    margin: 0 auto 10px;
+    text-align: center;
+}
+
+/* FORM ALIGN */
+.main-content form {
+    text-align: left !important;
+}
+
+/* INPUT */
+.main-content input {
+    width: 100% !important;
+}
+
+/* BUTTON */
+.main-content .btn-submit {
+    width: 100% !important;
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+    .main-content {
+        align-items: flex-start !important;
+        padding-top: 40px !important;
+    }
+
+    .main-content .card {
+        padding: 25px 20px !important;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+    <div class="card-icon">🔐</div>
+    <h1>Welcome Back</h1>
+    <p class="subtitle">Sign in to continue to your SmartCart account.</p>
+
+    <form method="POST" action="/user-login" id="loginForm">
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            <a href="/user-forgot-password" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Sign In →</button>
+    </form>
+
+    <div class="divider-text"><span>New to SmartCart?</span></div>
+    <p class="footer-link"><a href="/user-signup">Create an account</a></p>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('loginForm').addEventListener('submit', function() {
+        const btn = document.getElementById('submitBtn');
+        btn.textContent = 'Signing In...';
+        btn.disabled = true;
+    });
+</script>
+{% endblock %}

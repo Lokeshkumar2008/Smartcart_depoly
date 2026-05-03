@@ -1,0 +1,107 @@
+{% extends "base_auth.html" %}
+
+{% block title %}Contact - SmartCart{% endblock %}
+
+{% block content %}
+<style>
+    /* ===== CENTER LIKE LOGIN PAGE ===== */
+    .main-container {
+        min-height: calc(100vh - 160px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* ===== CARD ===== */
+    .contact-card {
+        width: 100%;
+        max-width: 480px;
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 20px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+        margin: 0 auto;
+    }
+
+    .contact-card form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    /* ===== TITLE ===== */
+    .contact-title {
+        text-align: center;
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        color: #0f172a;
+    }
+
+    /* ===== INPUT ===== */
+    .form-control {
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid #ddd;
+        background: #eef2f7;
+        font-size: 15px;
+    }
+
+    textarea.form-control {
+        resize: none;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #ffb000;
+        background: #fff;
+        box-shadow: 0 0 0 0.2rem rgba(255, 176, 0, 0.25);
+    }
+
+    /* ===== BUTTON ===== */
+    .btn-custom {
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px;
+        background: #ffb000;
+        border: none;
+        font-weight: 800;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+    .btn-custom:hover {
+        background: #e69d00;
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+        .contact-card {
+            padding: 25px 20px;
+        }
+    }
+</style>
+
+<!-- FORM -->
+<div class="main-container">
+    <div class="contact-card">
+        <h4 class="contact-title">Contact Us</h4>
+        <form method="POST">
+            <div>
+                <input type="text" name="name" class="form-control" placeholder="Enter Name" required>
+            </div>
+            <div>
+                <input type="email" name="email" class="form-control" placeholder="Enter Email" required>
+            </div>
+            <div>
+                <input type="number" name="number" class="form-control" placeholder="Enter Phone Number" required>
+            </div>
+            <div>
+                <textarea name="message" class="form-control" rows="4" placeholder="Enter Message" required></textarea>
+            </div>
+            <button class="btn btn-custom">Send Message</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
